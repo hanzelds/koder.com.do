@@ -1,0 +1,1445 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Desarrollo Web y Software a Medida en República Dominicana | Koder</title>
+<meta name="description" content="Empresa de tecnología en Santo Domingo. Desarrollo web, aplicaciones a medida, inteligencia de datos y ciberseguridad para empresas dominicanas y remotas. Cotiza gratis.">
+<meta name="keywords" content="desarrollo web República Dominicana, empresa de software Santo Domingo, aplicaciones a medida, inteligencia de datos, ciberseguridad empresas RD">
+<meta name="author" content="Koder — HAX ESTUDIO CREATIVO EIRL">
+<meta name="geo.region" content="DO">
+<meta name="geo.placename" content="Santo Domingo, República Dominicana">
+<link rel="canonical" href="https://koder.com.do/">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://koder.com.do/">
+<meta property="og:title" content="Koder — Tu Socio Tecnológico en República Dominicana">
+<meta property="og:description" content="Empresa de tecnología en Santo Domingo. Desarrollo web, aplicaciones a medida, inteligencia de datos y ciberseguridad para empresas dominicanas y remotas. Cotiza gratis.">
+<meta property="og:image" content="https://koder.com.do/LOGO-KODER-MAIN.png">
+<meta property="og:site_name" content="Koder">
+<meta property="og:locale" content="es_DO">
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Koder — Tu Socio Tecnológico en República Dominicana">
+<meta name="twitter:description" content="Empresa de tecnología en Santo Domingo. Desarrollo web, aplicaciones a medida, inteligencia de datos y ciberseguridad para empresas dominicanas y remotas. Cotiza gratis.">
+<meta name="twitter:image" content="https://koder.com.do/LOGO-KODER-MAIN.png">
+<style>
+@font-face {
+  font-family: 'Gilroy';
+  src: url('Gilroy-Regular.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Gilroy';
+  src: url('Gilroy-SemiBold.woff') format('woff');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+</style>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:           #0a0820;
+  --acc1:         #dc1fff;
+  --acc2:         #7130f0;
+  --glass-bg:     rgba(255,255,255,0.06);
+  --glass-border: rgba(255,255,255,0.12);
+  --glass-shadow: rgba(0,0,0,0.35);
+  --blur:         20px;
+  --text:         #f0eeff;
+  --muted:        rgba(240,238,255,0.5);
+}
+
+html { scroll-behavior: smooth; }
+body {
+  min-height: 100vh;
+  font-family: 'Gilroy', sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  overflow-x: hidden;
+}
+
+.bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  animation: drift 14s ease-in-out infinite alternate;
+}
+.blob-1 { width: 600px; height: 600px; background: var(--acc2); opacity: 0.35; top: -180px; left: -160px; animation-duration: 13s; }
+.blob-2 { width: 480px; height: 480px; background: var(--acc1); opacity: 0.25; top: 20%; right: -140px; animation-duration: 17s; }
+.blob-3 { width: 400px; height: 400px; background: var(--acc2); opacity: 0.2;  bottom: 5%;  left: 25%;  animation-duration: 11s; }
+.blob-4 { width: 300px; height: 300px; background: var(--acc1); opacity: 0.15; top: 60%;  left: 5%;   animation-duration: 19s; }
+.bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+@keyframes drift {
+  from { transform: translate(0,0) scale(1); }
+  to   { transform: translate(50px,35px) scale(1.1); }
+}
+
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--blur)) saturate(160%);
+  -webkit-backdrop-filter: blur(var(--blur)) saturate(160%);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 8px 32px var(--glass-shadow), inset 0 1px 0 rgba(255,255,255,0.1);
+  border-radius: 20px;
+}
+
+.page { position: relative; z-index: 1; }
+.container { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+
+/* Navbar */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding: 16px 0;
+  background: rgba(10,8,32,0.6);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+.nav-inner { display: flex; align-items: center; justify-content: space-between; }
+.logo { text-decoration: none; display: inline-flex; align-items: center; }
+.logo img { height: 36px; width: auto; display: block; }
+.nav-links { display: flex; gap: 36px; list-style: none; }
+.nav-links a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--text); }
+.nav-cta {
+  padding: 9px 22px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--acc2), var(--acc1));
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.88rem;
+  text-decoration: none;
+  transition: opacity 0.2s, transform 0.2s;
+  display: inline-block;
+}
+.nav-cta:hover { opacity: 0.88; transform: translateY(-1px); }
+
+/* Hero */
+.hero { padding: 120px 0 100px; text-align: center; }
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  border-radius: 100px;
+  background: rgba(220,31,255,0.12);
+  border: 1px solid rgba(220,31,255,0.3);
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--acc1);
+  margin-bottom: 32px;
+}
+.hero-badge::before {
+  content: '';
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--acc1);
+  box-shadow: 0 0 8px var(--acc1);
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%,100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.85); }
+}
+.hero h1 {
+  font-family: 'Gilroy', sans-serif;
+  font-size: clamp(2.8rem, 7vw, 5.2rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -2px;
+  margin-bottom: 24px;
+}
+.hero h1 em {
+  font-style: normal;
+  background: linear-gradient(135deg, var(--acc1) 0%, var(--acc2) 60%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero p {
+  max-width: 560px;
+  margin: 0 auto 44px;
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: var(--muted);
+  font-weight: 400;
+}
+.hero-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+.btn-primary {
+  padding: 14px 34px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--acc2), var(--acc1));
+  color: #fff;
+  font-family: 'Gilroy', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.25s, box-shadow 0.25s;
+  box-shadow: 0 4px 24px rgba(220,31,255,0.35);
+}
+.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 36px rgba(220,31,255,0.45); }
+.btn-secondary {
+  padding: 14px 34px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.18);
+  background: rgba(255,255,255,0.06);
+  color: var(--text);
+  font-family: 'Gilroy', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 400;
+  text-decoration: none;
+  transition: background 0.25s, transform 0.25s;
+  backdrop-filter: blur(10px);
+}
+.btn-secondary:hover { background: rgba(255,255,255,0.1); transform: translateY(-2px); }
+
+.hero-stats { display: flex; justify-content: center; gap: 12px; margin-top: 64px; flex-wrap: wrap; }
+.stat-chip { padding: 14px 26px; border-radius: 14px; text-align: center; }
+.stat-chip strong {
+  display: block;
+  font-family: 'Gilroy', sans-serif;
+  font-size: 1.6rem;
+  font-weight: 600;
+  background: linear-gradient(135deg, var(--acc1), var(--acc2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.1;
+}
+.stat-chip span { font-size: 0.78rem; color: var(--muted); margin-top: 4px; display: block; }
+
+/* Sections */
+section { padding: 100px 0; }
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--acc1);
+  margin-bottom: 18px;
+}
+.section-label::before {
+  content: '';
+  width: 28px; height: 2px;
+  background: linear-gradient(90deg, var(--acc1), var(--acc2));
+  border-radius: 2px;
+}
+.section-title {
+  font-family: 'Gilroy', sans-serif;
+  font-size: clamp(1.9rem, 4vw, 3rem);
+  font-weight: 600;
+  letter-spacing: -1px;
+  line-height: 1.1;
+  margin-bottom: 16px;
+}
+.section-title em {
+  font-style: normal;
+  background: linear-gradient(135deg, var(--acc1), var(--acc2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.section-sub {
+  font-size: 1rem;
+  color: var(--muted);
+  line-height: 1.7;
+  max-width: 520px;
+  margin-bottom: 56px;
+  font-weight: 400;
+}
+
+/* Services */
+.services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; }
+.service-card {
+  padding: 36px 32px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: default;
+  position: relative;
+  overflow: hidden;
+}
+.service-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--acc2), var(--acc1), transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.service-card:hover::before { opacity: 1; }
+.service-card:hover { transform: translateY(-8px) scale(1.01); box-shadow: 0 24px 60px rgba(113,48,240,0.25), inset 0 1px 0 rgba(255,255,255,0.18); }
+.service-icon {
+  width: 54px; height: 54px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(113,48,240,0.3), rgba(220,31,255,0.2));
+  border: 1px solid rgba(220,31,255,0.2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem;
+  margin-bottom: 22px;
+}
+.service-card h3 { font-family: 'Gilroy', sans-serif; font-size: 1.2rem; font-weight: 600; margin-bottom: 12px; }
+.service-card p { font-size: 0.9rem; line-height: 1.7; color: var(--muted); margin-bottom: 24px; }
+.service-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.service-list li {
+  font-size: 0.82rem;
+  color: rgba(240,238,255,0.65);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.service-list li::before {
+  content: '';
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--acc1);
+  flex-shrink: 0;
+  box-shadow: 0 0 6px var(--acc1);
+}
+
+/* Why Koder */
+.why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+.why-list { display: flex; flex-direction: column; gap: 24px; }
+.why-item { display: flex; gap: 18px; align-items: flex-start; }
+.why-num {
+  flex-shrink: 0;
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--acc2), var(--acc1));
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Gilroy', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #fff;
+  margin-top: 3px;
+}
+.why-item h4 { font-family: 'Gilroy', sans-serif; font-size: 1rem; font-weight: 600; margin-bottom: 6px; }
+.why-item p { font-size: 0.88rem; color: var(--muted); line-height: 1.65; }
+.why-card-big { padding: 36px; }
+.why-card-big h3 { font-family: 'Gilroy', sans-serif; font-size: 1.3rem; font-weight: 600; margin-bottom: 6px; }
+.why-card-big p { font-size: 0.88rem; color: var(--muted); line-height: 1.6; margin-bottom: 28px; }
+.progress-row { margin-bottom: 18px; }
+.progress-row label { font-size: 0.75rem; color: var(--muted); display: flex; justify-content: space-between; margin-bottom: 6px; }
+.progress-bar { height: 5px; border-radius: 100px; background: rgba(255,255,255,0.08); overflow: hidden; }
+.progress-fill {
+  height: 100%;
+  border-radius: 100px;
+  background: linear-gradient(90deg, var(--acc2), var(--acc1));
+  animation: growBar 1.4s ease-out forwards;
+  transform-origin: left;
+  transform: scaleX(0);
+}
+@keyframes growBar { to { transform: scaleX(1); } }
+
+/* Clients */
+.clients-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+.client-card { padding: 28px 24px; transition: transform 0.3s, box-shadow 0.3s; cursor: default; text-align: center; }
+.client-card:hover { transform: translateY(-5px); box-shadow: 0 20px 50px rgba(220,31,255,0.15); }
+.client-icon { font-size: 2.2rem; margin-bottom: 14px; display: block; }
+.client-card h4 { font-family: 'Gilroy', sans-serif; font-size: 0.95rem; font-weight: 600; margin-bottom: 8px; }
+.client-card p { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+
+/* Process */
+.process-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 4px; }
+.step { padding: 32px 28px; }
+.step-number {
+  font-family: 'Gilroy', sans-serif;
+  font-size: 3rem;
+  font-weight: 600;
+  background: linear-gradient(135deg, var(--acc1), var(--acc2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+  margin-bottom: 14px;
+  opacity: 0.6;
+}
+.step h4 { font-family: 'Gilroy', sans-serif; font-size: 0.98rem; font-weight: 600; margin-bottom: 8px; }
+.step p { font-size: 0.84rem; color: var(--muted); line-height: 1.6; }
+
+/* Contact */
+.contact-wrap { display: grid; grid-template-columns: 1fr 1.2fr; gap: 40px; align-items: start; }
+.contact-info h2 {
+  font-family: 'Gilroy', sans-serif;
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  font-weight: 600;
+  letter-spacing: -1px;
+  line-height: 1.15;
+  margin-bottom: 18px;
+}
+.contact-info p { font-size: 0.95rem; color: var(--muted); line-height: 1.7; margin-bottom: 36px; }
+.contact-details { display: flex; flex-direction: column; gap: 16px; }
+.contact-row { display: flex; align-items: center; gap: 14px; padding: 14px 18px; border-radius: 12px; }
+.contact-row-icon {
+  width: 38px; height: 38px;
+  border-radius: 10px;
+  background: rgba(113,48,240,0.25);
+  border: 1px solid rgba(113,48,240,0.35);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+.contact-row span { font-size: 0.87rem; color: var(--muted); }
+.contact-row strong { display: block; font-size: 0.9rem; font-weight: 600; }
+.contact-form { padding: 36px; }
+.form-group { margin-bottom: 20px; }
+.form-group label {
+  display: block;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: 13px 16px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: var(--text);
+  font-family: 'Gilroy', sans-serif;
+  font-size: 0.92rem;
+  outline: none;
+  transition: border-color 0.2s, background 0.2s;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.form-group select option { background: #1a1235; color: #fff; }
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  border-color: rgba(220,31,255,0.45);
+  background: rgba(220,31,255,0.06);
+}
+.form-group input::placeholder,
+.form-group textarea::placeholder { color: rgba(255,255,255,0.25); }
+.form-group textarea { height: 120px; resize: vertical; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.submit-btn {
+  width: 100%;
+  padding: 14px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--acc2), var(--acc1));
+  color: #fff;
+  font-family: 'Gilroy', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.25s, box-shadow 0.25s;
+  box-shadow: 0 4px 24px rgba(220,31,255,0.3);
+  letter-spacing: 0.02em;
+}
+.submit-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 36px rgba(220,31,255,0.45); }
+
+/* Footer */
+footer { border-top: 1px solid rgba(255,255,255,0.07); padding: 52px 0 36px; }
+.footer-inner { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 48px; }
+.footer-brand p { font-size: 0.88rem; color: var(--muted); line-height: 1.65; margin-top: 14px; max-width: 240px; }
+.footer-col h5 {
+  font-family: 'Gilroy', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+  margin-bottom: 16px;
+}
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.footer-col ul a { font-size: 0.87rem; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+.footer-col ul a:hover { color: var(--text); }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding-top: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.footer-bottom p { font-size: 0.8rem; color: rgba(255,255,255,0.25); }
+.footer-bottom span { color: rgba(255,255,255,0.5); }
+
+/* Reveal animations */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* ── New keyframes ── */
+@keyframes slideDown {
+  from { transform: translateY(-110%); opacity: 0; }
+  to   { transform: translateY(0);     opacity: 1; }
+}
+@keyframes fadeUp {
+  from { transform: translateY(28px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+@keyframes fadeScale {
+  from { transform: scale(0.85);  opacity: 0; }
+  to   { transform: scale(1);     opacity: 1; }
+}
+@keyframes shimmer {
+  from { transform: translateX(-100%) skewX(-15deg); }
+  to   { transform: translateX(220%)  skewX(-15deg); }
+}
+@keyframes bounceIn {
+  0%   { transform: scale(0.5); opacity: 0; }
+  60%  { transform: scale(1.15); opacity: 1; }
+  80%  { transform: scale(0.95); }
+  100% { transform: scale(1); }
+}
+@keyframes glowFill {
+  0%   { box-shadow: 0 0 0px  rgba(220,31,255,0); }
+  60%  { box-shadow: 0 0 12px rgba(220,31,255,0.7); }
+  100% { box-shadow: 0 0 6px  rgba(220,31,255,0.4); }
+}
+@keyframes slideInLeft {
+  from { transform: translateX(-30px); opacity: 0; }
+  to   { transform: translateX(0);     opacity: 1; }
+}
+
+/* ── Navbar intro ── */
+nav { animation: slideDown 0.6s cubic-bezier(0.22,1,0.36,1) both; }
+
+/* ── Nav link underline hover ── */
+.nav-links a { position: relative; }
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -3px; left: 0;
+  width: 100%; height: 1px;
+  background: linear-gradient(90deg, var(--acc1), var(--acc2));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+.nav-links a:hover::after { transform: scaleX(1); }
+
+/* ── Hero intro sequence ── */
+.hero-badge {
+  animation: fadeScale 0.6s cubic-bezier(0.34,1.56,0.64,1) 0.2s both;
+}
+.hero h1 {
+  animation: fadeUp 0.7s cubic-bezier(0.22,1,0.36,1) 0.4s both;
+}
+.hero p {
+  animation: fadeUp 0.7s cubic-bezier(0.22,1,0.36,1) 0.6s both;
+}
+.hero-actions {
+  animation: fadeUp 0.7s cubic-bezier(0.22,1,0.36,1) 0.8s both;
+}
+
+/* ── Button shimmer ── */
+.btn-primary,
+.nav-cta { position: relative; overflow: hidden; }
+.btn-primary::after,
+.nav-cta::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+  transform: translateX(-100%) skewX(-15deg);
+}
+.btn-primary:hover::after,
+.nav-cta:hover::after {
+  animation: shimmer 0.55s ease forwards;
+}
+
+/* ── Service icon bounce on card reveal ── */
+.service-card .service-icon { opacity: 0; }
+.service-card.visible .service-icon {
+  animation: bounceIn 0.6s cubic-bezier(0.34,1.56,0.64,1) 0.25s both;
+}
+
+/* ── Progress bar glow ── */
+.progress-fill {
+  animation: growBar 1.4s ease-out forwards, glowFill 1.4s ease-out forwards;
+}
+
+/* ── Contact rows slide in ── */
+.contact-row { opacity: 0; transform: translateX(-30px); transition: opacity 0.5s ease, transform 0.5s ease; }
+.contact-row.visible { opacity: 1; transform: translateX(0); }
+.contact-row:nth-child(2) { transition-delay: 0.1s; }
+.contact-row:nth-child(3) { transition-delay: 0.2s; }
+
+/* ── Focus glow on form inputs ── */
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: rgba(220,31,255,0.5);
+  background: rgba(220,31,255,0.06);
+  box-shadow: 0 0 0 3px rgba(220,31,255,0.12);
+}
+
+/* ── Custom select dropdown ── */
+.cs-wrap { position: relative; }
+.cs-trigger {
+  width: 100%; padding: 13px 16px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: rgba(240,238,255,0.3);
+  font-family: 'Gilroy', sans-serif; font-size: 0.92rem;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+  user-select: none;
+}
+.cs-trigger.has-value { color: var(--text); }
+.cs-trigger.cs-open {
+  border-color: rgba(220,31,255,0.45);
+  background: rgba(220,31,255,0.06);
+  box-shadow: 0 0 0 3px rgba(220,31,255,0.12);
+}
+.cs-chevron {
+  flex-shrink: 0; width: 16px; height: 16px;
+  transition: transform 0.25s cubic-bezier(.22,1,.36,1);
+  opacity: 0.5;
+}
+.cs-trigger.cs-open .cs-chevron { transform: rotate(180deg); opacity: 1; }
+.cs-dropdown {
+  position: absolute; top: calc(100% + 6px); left: 0; right: 0; z-index: 500;
+  background: rgba(12,8,36,0.96);
+  backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255,255,255,0.13);
+  border-radius: 12px; overflow: hidden;
+  box-shadow: 0 16px 48px rgba(0,0,0,0.55), 0 0 0 1px rgba(220,31,255,0.08);
+  opacity: 0; pointer-events: none;
+  transform: translateY(-6px) scale(0.98);
+  transform-origin: top;
+  transition: opacity 0.18s ease, transform 0.2s cubic-bezier(.22,1,.36,1);
+}
+.cs-dropdown.cs-visible { opacity: 1; pointer-events: all; transform: translateY(0) scale(1); }
+.cs-option {
+  padding: 11px 16px;
+  font-family: 'Gilroy', sans-serif; font-size: 0.91rem;
+  color: rgba(240,238,255,0.75);
+  cursor: pointer;
+  display: flex; align-items: center; gap: 10px;
+  transition: background 0.14s, color 0.14s;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.cs-option:last-child { border-bottom: none; }
+.cs-option:hover { background: rgba(113,48,240,0.22); color: var(--text); }
+.cs-option.cs-selected { color: var(--acc1); }
+.cs-option::before {
+  content: '';
+  width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0;
+  background: linear-gradient(135deg, var(--acc2), var(--acc1));
+  opacity: 0; transition: opacity 0.14s;
+}
+.cs-option.cs-selected::before { opacity: 1; }
+.cs-hidden { display: none; }
+
+/* ── Client card border glow on hover ── */
+.client-card:hover {
+  border-color: rgba(220,31,255,0.3) !important;
+  box-shadow: 0 20px 50px rgba(220,31,255,0.15), 0 0 0 1px rgba(220,31,255,0.2);
+}
+
+/* ── Page Intro Loader ── */
+#intro {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #0a0820;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  pointer-events: none;
+}
+#intro.hide {
+  animation: introExit 0.8s cubic-bezier(0.76,0,0.24,1) 0.2s forwards;
+}
+@keyframes introExit {
+  0%   { clip-path: inset(0 0 0 0); opacity: 1; }
+  100% { clip-path: inset(0 0 100% 0); opacity: 1; }
+}
+
+.intro-logo {
+  width: clamp(80px, 18vw, 140px);
+  height: auto;
+  opacity: 0;
+  filter: drop-shadow(0 0 24px rgba(220,31,255,0.5));
+  animation: introLogo 0.7s cubic-bezier(0.34,1.56,0.64,1) 0.1s forwards;
+}
+@keyframes introLogo {
+  from { opacity: 0; transform: translateY(20px) scale(0.9); }
+  to   { opacity: 1; transform: translateY(0)    scale(1); }
+}
+
+.intro-tagline {
+  font-family: 'Gilroy', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--muted);
+  opacity: 0;
+  animation: introFade 0.5s ease 0.5s forwards;
+}
+@keyframes introFade {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.intro-bar-wrap {
+  width: clamp(180px, 30vw, 280px);
+  height: 2px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 100px;
+  overflow: hidden;
+  opacity: 0;
+  animation: introFade 0.4s ease 0.6s forwards;
+}
+.intro-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--acc2), var(--acc1));
+  border-radius: 100px;
+  box-shadow: 0 0 10px rgba(220,31,255,0.6);
+  transition: width 1.2s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* ── Accessibility ── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* ── Testimonials ── */
+.testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; }
+.testimonial-card { padding: 32px; display: flex; flex-direction: column; gap: 20px; }
+.testimonial-stars { color: var(--acc1); font-size: 0.9rem; letter-spacing: 2px; }
+.testimonial-text { font-size: 0.95rem; line-height: 1.75; color: var(--muted); font-style: italic; flex: 1; }
+.testimonial-text::before { content: '\201C'; font-size: 1.4rem; color: var(--acc1); font-style: normal; line-height: 0; vertical-align: -0.4em; margin-right: 4px; }
+.testimonial-author { display: flex; align-items: center; gap: 14px; }
+.testimonial-avatar {
+  width: 46px; height: 46px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--acc2), var(--acc1));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #fff;
+  flex-shrink: 0;
+  font-family: 'Gilroy', sans-serif;
+}
+.testimonial-author-info strong { display: block; font-size: 0.9rem; font-weight: 600; }
+.testimonial-author-info span { font-size: 0.78rem; color: var(--muted); }
+
+/* ── Tech Stack Marquee ── */
+.marquee-section { padding: 80px 0; overflow: hidden; }
+.marquee-label { text-align: center; margin-bottom: 48px; }
+.marquee-track {
+  display: flex;
+  gap: 0;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
+}
+.marquee-track + .marquee-track { margin-top: 16px; }
+.marquee-inner {
+  display: flex;
+  gap: 16px;
+  animation: marqueeLeft 28s linear infinite;
+  flex-shrink: 0;
+}
+.marquee-track.reverse .marquee-inner { animation: marqueeRight 32s linear infinite; }
+@keyframes marqueeLeft {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+@keyframes marqueeRight {
+  from { transform: translateX(-50%); }
+  to   { transform: translateX(0); }
+}
+.tech-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 20px;
+  border-radius: 100px;
+  white-space: nowrap;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+  flex-shrink: 0;
+  transition: color 0.2s;
+}
+.tech-chip:hover { color: var(--text); }
+.tech-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--acc2), var(--acc1));
+  flex-shrink: 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .why-grid { grid-template-columns: 1fr; gap: 40px; }
+  .contact-wrap { grid-template-columns: 1fr; }
+  .footer-inner { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .nav-links { display: none; }
+  .hero { padding: 80px 0 60px; }
+}
+@media (max-width: 480px) {
+  .form-row { grid-template-columns: 1fr; }
+  .footer-inner { grid-template-columns: 1fr; }
+}
+
+  100% { background-position: 300% center; }
+}
+
+/* ── Twemoji sizing overrides ── */
+.service-icon img.emoji,.service-icon img.svc-emoji { width:28px!important;height:28px!important;vertical-align:middle!important }
+.svc-emoji { width:28px;height:28px;display:block }
+.contact-row-icon img.emoji { width:20px!important;height:20px!important;vertical-align:middle!important }
+.mission-icon img.emoji,.value-icon img.emoji { width:1.8em!important;height:1.8em!important;vertical-align:middle!important }
+</style>
+<script type="application/ld+json">[
+  {
+    "@context": "https://schema.org",
+    "@type": ["Organization","LocalBusiness"],
+    "@id": "https://koder.com.do/#organization",
+    "name": "Koder",
+    "legalName": "HAX ESTUDIO CREATIVO EIRL",
+    "url": "https://koder.com.do",
+    "logo": {"@type":"ImageObject","url":"https://koder.com.do/LOGO-KODER-MAIN.png"},
+    "description": "Empresa dominicana de tecnología especializada en desarrollo web, inteligencia de datos y ciberseguridad.",
+    "telephone": "+18097203471",
+    "email": "hanzel@hax.com.do",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "DO",
+      "addressRegion": "Distrito Nacional",
+      "addressLocality": "Santo Domingo"
+    },
+    "areaServed": [
+      {"@type":"Country","name":"República Dominicana"},
+      {"@type":"Continent","name":"América"}
+    ],
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Servicios de Tecnología",
+      "itemListElement": [
+        {"@type":"Offer","itemOffered":{"@type":"Service","name":"Desarrollo Web y Software a Medida","url":"https://koder.com.do/servicios"}},
+        {"@type":"Offer","itemOffered":{"@type":"Service","name":"Inteligencia de Datos y Business Intelligence","url":"https://koder.com.do/servicios"}},
+        {"@type":"Offer","itemOffered":{"@type":"Service","name":"Ciberseguridad Empresarial","url":"https://koder.com.do/servicios"}}
+      ]
+    },
+    "sameAs": []
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://koder.com.do/#website",
+    "url": "https://koder.com.do",
+    "name": "Koder",
+    "description": "Empresa de tecnología en República Dominicana",
+    "publisher": {"@id":"https://koder.com.do/#organization"},
+    "inLanguage": "es-DO"
+  }
+]</script>
+</head>
+<body>
+
+<!-- Intro loader -->
+<div id="intro" aria-hidden="true">
+  <img class="intro-logo" src="FAV-WHITE.png" alt="Koder">
+  <div class="intro-tagline">Tu socio tecnológico</div>
+  <div class="intro-bar-wrap">
+    <div class="intro-bar" id="introBar"></div>
+  </div>
+</div>
+
+<div class="bg" aria-hidden="true">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+  <div class="blob blob-4"></div>
+</div>
+
+<div class="page">
+
+  <nav>
+    <div class="container nav-inner">
+      <a href="#" class="logo"><img src="LOGO-KODER-MAIN.png" alt="Koder"></a>
+      <ul class="nav-links">
+        <li><a href="/">Inicio</a></li>
+        <li><a href="servicios">Servicios</a></li>
+        <li><a href="productos">Productos</a></li>
+        <li><a href="nosotros">Nosotros</a></li>
+        <li><a href="casos">Casos</a></li>
+        <li><a href="contacto">Contacto</a></li>
+      </ul>
+      <a href="contacto" class="nav-cta">Hablar con un experto</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-badge">Tu socio tecnológico estratégico</div>
+      <h1>Tecnología que<br><em>transforma</em> tu negocio</h1>
+      <p>Diseñamos, construimos y escalamos soluciones digitales que combinan desarrollo de software, inteligencia de datos y ciberseguridad. No somos un proveedor — somos tu equipo de tecnología.</p>
+      <div class="hero-actions">
+        <a href="servicios" class="btn-primary">Explorar servicios</a>
+        <a href="contacto" class="btn-secondary">Agendar consulta →</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-chip glass reveal reveal-delay-1">
+          <strong>100%</strong>
+          <span>Soluciones a medida</span>
+        </div>
+        <div class="stat-chip glass reveal reveal-delay-2">
+          <strong>3 en 1</strong>
+          <span>Dev · Data · Security</span>
+        </div>
+        <div class="stat-chip glass reveal reveal-delay-3">
+          <strong>360°</strong>
+          <span>Socio estratégico</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="servicios">
+    <div class="container">
+      <div class="section-label">Lo que hacemos</div>
+      <h2 class="section-title">Tres pilares,<br><em>un ecosistema</em></h2>
+      <p class="section-sub">Combinamos desarrollo, datos y seguridad en una sola propuesta. Así tu empresa crece sobre una base sólida y escalable.</p>
+      <div class="services-grid">
+        <div class="service-card glass reveal reveal-delay-1">
+          <div class="service-icon"><img src="emoji/26a1.png" alt="⚡" class="svc-emoji"></div>
+          <h3>Desarrollo Web &amp; Software</h3>
+          <p>Construimos soluciones digitales de alto rendimiento, pensadas para escalar con tu negocio y diseñadas para que tus usuarios las adoren.</p>
+          <ul class="service-list">
+            <li>Sitios web corporativos y landing pages</li>
+            <li>Aplicaciones web y plataformas SaaS</li>
+            <li>Sistemas a medida: ERP, CRM, herramientas internas</li>
+            <li>Aplicaciones móviles iOS &amp; Android</li>
+          </ul>
+        </div>
+        <div class="service-card glass reveal reveal-delay-2">
+          <div class="service-icon"><img src="emoji/1f4ca.png" alt="📊" class="svc-emoji"></div>
+          <h3>Inteligencia de Datos</h3>
+          <p>Transformamos tus datos en decisiones. Estructuramos, visualizamos y automatizamos la información que necesitas para liderar con claridad.</p>
+          <ul class="service-list">
+            <li>Dashboards y sistemas de analítica</li>
+            <li>Pipelines de recolección y estructura de datos</li>
+            <li>Reportes automáticos e insights accionables</li>
+            <li>Modelos predictivos y BI avanzado</li>
+          </ul>
+        </div>
+        <div class="service-card glass reveal reveal-delay-3">
+          <div class="service-icon"><img src="emoji/1f6e1-fe0f.png" alt="🛡️" class="svc-emoji"></div>
+          <h3>Ciberseguridad</h3>
+          <p>Protegemos lo que construiste. Identificamos vulnerabilidades antes que los atacantes y mantenemos tus sistemas seguros las 24/7.</p>
+          <ul class="service-list">
+            <li>Evaluaciones de vulnerabilidades</li>
+            <li>Pruebas de penetración (pentesting)</li>
+            <li>Monitoreo continuo de sistemas</li>
+            <li>Planes de respuesta a incidentes</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="por-que">
+    <div class="container">
+      <div class="why-grid">
+        <div>
+          <div class="section-label">Por qué Koder</div>
+          <h2 class="section-title">No somos un<br><em>proveedor más</em></h2>
+          <p class="section-sub" style="margin-bottom:40px;">Nos integramos en tu operación, entendemos tus procesos y construimos soluciones que realmente resuelven tus problemas.</p>
+          <div class="why-list">
+            <div class="why-item reveal reveal-delay-1">
+              <div class="why-num">01</div>
+              <div>
+                <h4>Socio estratégico, no vendor</h4>
+                <p>Trabajamos contigo a largo plazo, entendiendo tu negocio y alineando la tecnología a tus objetivos reales.</p>
+              </div>
+            </div>
+            <div class="why-item reveal reveal-delay-2">
+              <div class="why-num">02</div>
+              <div>
+                <h4>Ecosistema integrado</h4>
+                <p>Desarrollo, datos y seguridad bajo un mismo techo. Sin fricciones, sin silos, con total coherencia técnica.</p>
+              </div>
+            </div>
+            <div class="why-item reveal reveal-delay-3">
+              <div class="why-num">03</div>
+              <div>
+                <h4>Claridad sin complejidad</h4>
+                <p>Te explicamos cada decisión técnica en términos de negocio. La tecnología al servicio de tus resultados.</p>
+              </div>
+            </div>
+            <div class="why-item reveal reveal-delay-4">
+              <div class="why-num">04</div>
+              <div>
+                <h4>Soluciones a tu medida</h4>
+                <p>Nada genérico. Cada sistema que construimos está diseñado para tu operación específica, no para el promedio.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="reveal">
+          <div class="why-card-big glass">
+            <h3>Capacidades Koder</h3>
+            <p>Nuestro stack técnico cubre cada capa de tu transformación digital</p>
+            <div class="progress-row">
+              <label><span>Desarrollo a medida</span><span>98%</span></label>
+              <div class="progress-bar"><div class="progress-fill" style="width:98%"></div></div>
+            </div>
+            <div class="progress-row">
+              <label><span>Inteligencia de datos</span><span>94%</span></label>
+              <div class="progress-bar"><div class="progress-fill" style="width:94%;animation-delay:0.2s"></div></div>
+            </div>
+            <div class="progress-row">
+              <label><span>Ciberseguridad</span><span>91%</span></label>
+              <div class="progress-bar"><div class="progress-fill" style="width:91%;animation-delay:0.4s"></div></div>
+            </div>
+            <div class="progress-row">
+              <label><span>Integración de sistemas</span><span>96%</span></label>
+              <div class="progress-bar"><div class="progress-fill" style="width:96%;animation-delay:0.6s"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-label">A quién servimos</div>
+      <h2 class="section-title">Empresas que quieren<br><em>crecer con tecnología</em></h2>
+      <p class="section-sub">Trabajamos con organizaciones en etapas de crecimiento que necesitan un aliado técnico confiable.</p>
+      <div class="clients-grid">
+        <div class="client-card glass reveal reveal-delay-1">
+          <span class="client-icon">🏢</span>
+          <h4>Pymes &amp; MIPYMES</h4>
+          <p>Empresas medianas que necesitan sistemas propios para dejar de depender de herramientas genéricas.</p>
+        </div>
+        <div class="client-card glass reveal reveal-delay-2">
+          <span class="client-icon">🚀</span>
+          <h4>Empresas en crecimiento</h4>
+          <p>Negocios escalando rápido que requieren tecnología que aguante su ritmo sin romperse.</p>
+        </div>
+        <div class="client-card glass reveal reveal-delay-3">
+          <span class="client-icon">🔄</span>
+          <h4>Transformación digital</h4>
+          <p>Organizaciones que quieren digitalizar operaciones y modernizar sus procesos internos.</p>
+        </div>
+        <div class="client-card glass reveal reveal-delay-4">
+          <span class="client-icon">📈</span>
+          <h4>Data-driven companies</h4>
+          <p>Empresas que quieren aprovechar sus datos pero no saben por dónde empezar ni cómo estructurarlos.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Testimonios ── -->
+  <section id="testimonios">
+    <div class="container">
+      <div class="section-label">Lo que dicen</div>
+      <h2 class="section-title">Clientes que<br><em>confían en Koder</em></h2>
+      <p class="section-sub">Resultados reales de empresas que decidieron apostar por tecnología hecha a su medida.</p>
+      <div class="testimonials-grid">
+        <div class="testimonial-card glass reveal reveal-delay-1">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">Koder transformó por completo nuestra operación. Lo que antes tomaba horas de trabajo manual, ahora lo hace el sistema automáticamente. El equipo entendió nuestro negocio desde el primer día.</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">RM</div>
+            <div class="testimonial-author-info">
+              <strong>Roberto Méndez</strong>
+              <span>CEO · Distribuidora Central</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card glass reveal reveal-delay-2">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">Necesitábamos un dashboard que consolidara datos de 5 fuentes distintas. Koder lo entregó en 3 semanas y ahora tomamos decisiones con información en tiempo real. Impresionante.</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">AL</div>
+            <div class="testimonial-author-info">
+              <strong>Ana Lucía Peralta</strong>
+              <span>Directora de Operaciones · FinGroup RD</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card glass reveal reveal-delay-3">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">La evaluación de seguridad que hicieron nos abrió los ojos. Encontraron vulnerabilidades que ningún otro proveedor había detectado. Su reporte fue claro, accionable y sin tecnicismos innecesarios.</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">JP</div>
+            <div class="testimonial-author-info">
+              <strong>Jorge Paulino</strong>
+              <span>CTO · Nexo Logística</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="proceso">
+    <div class="container">
+      <div class="section-label">Cómo trabajamos</div>
+      <h2 class="section-title">Un proceso <em>claro</em><br>y orientado a resultados</h2>
+      <p class="section-sub">Cada proyecto sigue un flujo probado que garantiza alineación, calidad y entrega a tiempo.</p>
+      <div class="process-steps glass">
+        <div class="step reveal reveal-delay-1">
+          <div class="step-number">01</div>
+          <h4>Diagnóstico</h4>
+          <p>Entendemos tu negocio, tus procesos y tus objetivos antes de escribir una sola línea de código.</p>
+        </div>
+        <div class="step reveal reveal-delay-2">
+          <div class="step-number">02</div>
+          <h4>Diseño de solución</h4>
+          <p>Proponemos una arquitectura técnica adaptada a tu realidad, presupuesto y proyección de crecimiento.</p>
+        </div>
+        <div class="step reveal reveal-delay-3">
+          <div class="step-number">03</div>
+          <h4>Desarrollo ágil</h4>
+          <p>Construimos en sprints cortos con entregas parciales. Tú siempre sabes en qué punto estamos.</p>
+        </div>
+        <div class="step reveal reveal-delay-4">
+          <div class="step-number">04</div>
+          <h4>Lanzamiento &amp; escala</h4>
+          <p>Desplegamos, monitoreamos y acompañamos. La relación no termina en la entrega, empieza ahí.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Stack Tecnológico ── -->
+  <section class="marquee-section">
+    <div class="marquee-label">
+      <div class="section-label" style="justify-content:center;">Tecnologías</div>
+      <h2 class="section-title" style="text-align:center;">El stack con el que<br><em>construimos soluciones</em></h2>
+    </div>
+    <div class="marquee-track">
+      <div class="marquee-inner">
+        <div class="tech-chip glass"><span class="tech-dot"></span>React</div>
+        <div class="tech-chip glass"><span class="tech-dot"></span>Node.js</div>
+        <div class="tech-chip glass"><span class="tech-dot"></span>Python</div>
+        <div class="tech-chip glass"><span class="tech-dot"></span>TypeScript</div>
+        <div class="tech-chip glass"><span class="tech-dot"></span>PostgreSQL</div>
+        <div class="tech-chip glass"><span class="tech-dot"></span>Docker</div>
+        <div class="tech-chip glass"><span class="tech-dot"></span>AWS</div>
+        <div class="tech-chip glass"><span class="tech-dot"></span>Laravel</div>
+        <div class="tech-chip glass"><span class="tech-dot"></span>Flutter</div>
+        <div class="tech-chip glass"><span class="tech-dot"></span>Next.js</div>
+        <div class="tech-chip glass"><span class="tech-dot"></span>MongoDB</div>
+        <div class="tech-chip glass"><span class="tech-dot"></span>Redis</div>
+        <!-- duplicate for seamless loop -->
+        <div class="tech-chip glass"><span class="tech-dot"></span>React</div>
+        <div class="tech-chip glass"><span class="tech-dot"></span>Node.js</div>
+        <div class="tech-chip glass"><span class="tech-dot"></span>Python</div>
+        <div class="tech-chip glass"><span class="tech-dot"></span>TypeScript</div>
+        <div class="tech-chip glass"><span class="tech-dot"></span>PostgreSQL</div>
+        <div class="tech-chip glass"><span class="tech-dot"></span>Docker</div>
+        <div class="tech-chip glass"><span class="tech-dot"></span>AWS</div>
+        <div class="tech-chip glass"><span class="tech-dot"></span>Laravel</div>
+        <div class="tech-chip glass"><span class="tech-dot"></span>Flutter</div>
+        <div class="tech-chip glass"><span class="tech-dot"></span>Next.js</div>
+        <div class="tech-chip glass"><span class="tech-dot"></span>MongoDB</div>
+        <div class="tech-chip glass"><span class="tech-dot"></span>Redis</div>
+      </div>
+    </div>
+    <div class="marquee-track reverse">
+      <div class="marquee-inner">
+        <div class="tech-chip glass"><span class="tech-dot"></span>Kubernetes</div>
+        <div class="tech-chip glass"><span class="tech-dot"></span>GraphQL</div>
+        <div class="tech-chip glass"><span class="tech-dot"></span>Vue.js</div>
+        <div class="tech-chip glass"><span class="tech-dot"></span>Terraform</div>
+        <div class="tech-chip glass"><span class="tech-dot"></span>MySQL</div>
+        <div class="tech-chip glass"><span class="tech-dot"></span>Nginx</div>
+        <div class="tech-chip glass"><span class="tech-dot"></span>Metabase</div>
+        <div class="tech-chip glass"><span class="tech-dot"></span>Power BI</div>
+        <div class="tech-chip glass"><span class="tech-dot"></span>Supabase</div>
+        <div class="tech-chip glass"><span class="tech-dot"></span>Firebase</div>
+        <div class="tech-chip glass"><span class="tech-dot"></span>Linux</div>
+        <div class="tech-chip glass"><span class="tech-dot"></span>FastAPI</div>
+        <!-- duplicate for seamless loop -->
+        <div class="tech-chip glass"><span class="tech-dot"></span>Kubernetes</div>
+        <div class="tech-chip glass"><span class="tech-dot"></span>GraphQL</div>
+        <div class="tech-chip glass"><span class="tech-dot"></span>Vue.js</div>
+        <div class="tech-chip glass"><span class="tech-dot"></span>Terraform</div>
+        <div class="tech-chip glass"><span class="tech-dot"></span>MySQL</div>
+        <div class="tech-chip glass"><span class="tech-dot"></span>Nginx</div>
+        <div class="tech-chip glass"><span class="tech-dot"></span>Metabase</div>
+        <div class="tech-chip glass"><span class="tech-dot"></span>Power BI</div>
+        <div class="tech-chip glass"><span class="tech-dot"></span>Supabase</div>
+        <div class="tech-chip glass"><span class="tech-dot"></span>Firebase</div>
+        <div class="tech-chip glass"><span class="tech-dot"></span>Linux</div>
+        <div class="tech-chip glass"><span class="tech-dot"></span>FastAPI</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto">
+    <div class="container">
+      <div class="contact-wrap">
+        <div class="contact-info">
+          <div class="section-label">Contacto</div>
+          <h2>Hablemos de<br><em style="font-style:normal;background:linear-gradient(135deg,var(--acc1),var(--acc2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">tu proyecto</em></h2>
+          <p>¿Listo para transformar tu negocio con tecnología? Cuéntanos qué necesitas y te respondemos en menos de 24 horas.</p>
+          <div class="contact-details">
+            <div class="contact-row glass">
+              <div class="contact-row-icon">📧</div>
+              <div>
+                <span>Correo electrónico</span>
+                <strong>hanzel@hax.com.do</strong>
+              </div>
+            </div>
+            <div class="contact-row glass">
+              <div class="contact-row-icon">📱</div>
+              <div>
+                <span>WhatsApp / Teléfono</span>
+                <strong>+1 (809) 720-3471</strong>
+              </div>
+            </div>
+            <div class="contact-row glass">
+              <div class="contact-row-icon">🌎</div>
+              <div>
+                <span>Ubicación</span>
+                <strong>República Dominicana · Remoto global</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="contact-form glass reveal">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Nombre</label>
+              <input type="text" placeholder="Tu nombre">
+            </div>
+            <div class="form-group">
+              <label>Empresa</label>
+              <input type="text" placeholder="Nombre de tu empresa">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Correo electrónico</label>
+            <input type="email" placeholder="tu@empresa.com">
+          </div>
+          <div class="form-group">
+            <label>¿Qué necesitas?</label>
+            <select name="servicio" class="cs-hidden">
+              <option value="">Selecciona un servicio...</option>
+              <option value="desarrollo">Desarrollo Web &amp; Software</option>
+              <option value="datos">Inteligencia de Datos</option>
+              <option value="seguridad">Ciberseguridad</option>
+              <option value="todos">Todos los servicios / No sé por dónde empezar</option>
+            </select>
+            <div class="cs-wrap">
+              <div class="cs-trigger" role="combobox" tabindex="0">
+                <span class="cs-display">Selecciona un servicio...</span>
+                <svg class="cs-chevron" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div class="cs-dropdown">
+                <div class="cs-option" data-value="desarrollo">Desarrollo Web &amp; Software</div>
+                <div class="cs-option" data-value="datos">Inteligencia de Datos</div>
+                <div class="cs-option" data-value="seguridad">Ciberseguridad</div>
+                <div class="cs-option" data-value="todos">Todos los servicios / No sé por dónde empezar</div>
+              </div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Cuéntanos tu proyecto</label>
+            <textarea placeholder="Describe brevemente qué quieres construir o resolver..."></textarea>
+          </div>
+          <button class="submit-btn" type="button" onclick="this.textContent='✓ Mensaje enviado';this.style.background='linear-gradient(135deg,#2d8a4e,#4caf50)';this.disabled=true;">Enviar mensaje →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a href="/" class="logo"><img src="LOGO-KODER-MAIN.png" alt="Koder"></a>
+          <p>Tu socio tecnológico estratégico. Desarrollo, datos y seguridad en un solo ecosistema.</p>
+        </div>
+        <div class="footer-col">
+          <h5>Servicios</h5>
+          <ul>
+            <li><a href="servicios">Desarrollo Web</a></li>
+            <li><a href="servicios">Aplicaciones a medida</a></li>
+            <li><a href="servicios">Inteligencia de Datos</a></li>
+            <li><a href="servicios">Ciberseguridad</a></li>
+            <li><a href="servicios">Apps Móviles</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Empresa</h5>
+          <ul>
+            <li><a href="nosotros">Nosotros</a></li>
+            <li><a href="casos">Casos de éxito</a></li>
+            <li><a href="productos">Productos</a></li>
+            <li><a href="contacto">Contacto</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Contacto</h5>
+          <ul>
+            <li><a href="mailto:hanzel@hax.com.do">hanzel@hax.com.do</a></li>
+            <li><a href="tel:+18097203471">+1 (809) 720-3471</a></li>
+            <li><a href="#contacto">LinkedIn</a></li>
+            <li><a href="#contacto">Instagram</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 Koder. Todos los derechos reservados. · <a href="privacidad" style="color:inherit;text-decoration:none;opacity:.6">Privacidad</a> · <a href="terminos" style="color:inherit;text-decoration:none;opacity:.6">Términos</a></p>
+        <p>Una empresa de <span>Hax Holding Group</span></p>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  // ── Intro loader ──
+  const intro    = document.getElementById('intro');
+  const introBar = document.getElementById('introBar');
+
+  // Start progress bar shortly after paint
+  requestAnimationFrame(() => {
+    setTimeout(() => { introBar.style.width = '100%'; }, 80);
+  });
+
+  // After bar fills (~1.3s total) → slide intro out, start page animations
+  setTimeout(() => {
+    intro.classList.add('hide');
+    intro.addEventListener('animationend', () => intro.remove(), { once: true });
+    startPageAnimations();
+  }, 2000);
+
+  // ── Page animations (run after intro exits) ──
+  function startPageAnimations() {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    document.querySelectorAll('.service-card').forEach(el => observer.observe(el));
+    document.querySelectorAll('.contact-row').forEach(el => observer.observe(el));
+
+    // Hero stat chips appear shortly after hero intro sequence
+    document.querySelectorAll('.hero .reveal').forEach(el => {
+      setTimeout(() => el.classList.add('visible'), 900);
+    });
+  }
+
+  // ── Custom select ──
+  function initCustomSelects() {
+    document.querySelectorAll('.cs-wrap').forEach(wrap => {
+      const trigger = wrap.querySelector('.cs-trigger');
+      const dropdown = wrap.querySelector('.cs-dropdown');
+      const display = wrap.querySelector('.cs-display');
+      const options = wrap.querySelectorAll('.cs-option');
+      const hidden = wrap.closest('.form-group').querySelector('select.cs-hidden');
+
+      const open = () => { trigger.classList.add('cs-open'); dropdown.classList.add('cs-visible'); };
+      const close = () => { trigger.classList.remove('cs-open'); dropdown.classList.remove('cs-visible'); };
+      const toggle = () => trigger.classList.contains('cs-open') ? close() : open();
+
+      trigger.addEventListener('click', toggle);
+      trigger.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+
+      options.forEach(opt => {
+        opt.addEventListener('click', () => {
+          options.forEach(o => o.classList.remove('cs-selected'));
+          opt.classList.add('cs-selected');
+          display.textContent = opt.textContent;
+          trigger.classList.add('has-value');
+          if (hidden) hidden.value = opt.dataset.value;
+          close();
+        });
+      });
+
+      document.addEventListener('click', e => { if (!wrap.contains(e.target)) close(); });
+    });
+  }
+  initCustomSelects();
+</script>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/twemoji.min.js" crossorigin="anonymous"></script>
+<script>
+  function initEmoji(root) {
+    twemoji.parse(root || document.body, {
+      callback: function(icon) {
+        return 'https://cdn.jsdelivr.net/npm/emoji-datasource-apple@15.1.0/img/apple/64/' + icon + '.png';
+      },
+      attributes: function() {
+        return {
+          style: 'height:1.1em;width:1.1em;vertical-align:-0.15em;display:inline-block',
+          onerror: "this.onerror=null;this.src=this.src.replace(/\.png$/,'-fe0f.png')"
+        };
+      }
+    });
+  }
+  initEmoji();
+</script>
+</body>
+</html>

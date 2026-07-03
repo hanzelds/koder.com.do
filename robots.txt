@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+Disallow: /privacidad
+Disallow: /terminos
+
+Sitemap: https://koder.com.do/sitemap.xml

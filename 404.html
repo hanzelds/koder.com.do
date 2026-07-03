@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>404 — Página no encontrada · Koder</title>
+<style>
+@font-face{font-family:'Gilroy';src:url('Gilroy-Regular.woff') format('woff');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Gilroy';src:url('Gilroy-SemiBold.woff') format('woff');font-weight:600;font-style:normal;font-display:swap}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0a0820;--acc1:#dc1fff;--acc2:#7130f0;--glass-bg:rgba(255,255,255,0.06);--glass-border:rgba(255,255,255,0.12);--glass-shadow:rgba(0,0,0,0.35);--blur:20px;--text:#f0eeff;--muted:rgba(240,238,255,0.5)}
+html{scroll-behavior:smooth}
+body{min-height:100vh;font-family:'Gilroy',sans-serif;color:var(--text);background:var(--bg);overflow-x:hidden;display:flex;flex-direction:column}
+.bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);animation:drift 14s ease-in-out infinite alternate}
+.blob-1{width:700px;height:700px;background:var(--acc2);opacity:.4;top:-200px;left:-200px;animation-duration:13s}
+.blob-2{width:550px;height:550px;background:var(--acc1);opacity:.3;bottom:-150px;right:-150px;animation-duration:17s}
+.bg::after{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:60px 60px}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(50px,35px) scale(1.1)}}
+.glass{background:var(--glass-bg);backdrop-filter:blur(var(--blur)) saturate(160%);-webkit-backdrop-filter:blur(var(--blur)) saturate(160%);border:1px solid var(--glass-border);box-shadow:0 8px 32px var(--glass-shadow),inset 0 1px 0 rgba(255,255,255,.1);border-radius:20px}
+.page{position:relative;z-index:1;display:flex;flex-direction:column;flex:1}
+.container{max-width:1120px;margin:0 auto;padding:0 28px;width:100%}
+nav{position:sticky;top:0;z-index:100;padding:16px 0;background:rgba(10,8,32,.6);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-bottom:1px solid rgba(255,255,255,.07)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between}
+.logo{text-decoration:none;display:inline-flex;align-items:center}
+.logo img{height:36px;width:auto;display:block}
+.nav-links{display:flex;gap:36px;list-style:none}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.9rem;transition:color .2s}
+.nav-links a:hover{color:var(--text)}
+.nav-cta{padding:9px 22px;border-radius:10px;background:linear-gradient(135deg,var(--acc2),var(--acc1));color:#fff;font-weight:600;font-size:.88rem;text-decoration:none;transition:opacity .2s}
+.nav-cta:hover{opacity:.88}
+/* 404 hero */
+.not-found{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;padding:60px 28px}
+.not-found-inner{max-width:560px}
+.not-found-code{
+  font-family:'Gilroy',sans-serif;
+  font-size:clamp(8rem,20vw,14rem);
+  font-weight:600;
+  letter-spacing:-8px;
+  line-height:1;
+  background:linear-gradient(135deg,var(--acc2),var(--acc1));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  animation:fadeScale .8s cubic-bezier(.22,1,.36,1) .1s both;
+  filter:drop-shadow(0 0 40px rgba(220,31,255,.35));
+}
+@keyframes fadeScale{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+.not-found h2{font-family:'Gilroy',sans-serif;font-size:clamp(1.2rem,3vw,1.8rem);font-weight:600;margin-bottom:16px;animation:fadeUp .7s ease .35s both}
+.not-found p{font-size:.95rem;color:var(--muted);line-height:1.7;margin-bottom:36px;animation:fadeUp .7s ease .5s both}
+.not-found-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;animation:fadeUp .7s ease .65s both}
+@keyframes fadeUp{from{transform:translateY(24px);opacity:0}to{transform:translateY(0);opacity:1}}
+.btn-primary{padding:13px 30px;border-radius:12px;background:linear-gradient(135deg,var(--acc2),var(--acc1));color:#fff;font-family:'Gilroy',sans-serif;font-weight:600;font-size:.95rem;text-decoration:none;transition:opacity .2s,transform .2s}
+.btn-primary:hover{opacity:.88;transform:translateY(-2px)}
+.btn-secondary{padding:13px 30px;border-radius:12px;border:1px solid var(--glass-border);background:var(--glass-bg);backdrop-filter:blur(12px);color:var(--text);font-family:'Gilroy',sans-serif;font-weight:600;font-size:.95rem;text-decoration:none;transition:opacity .2s,transform .2s}
+.btn-secondary:hover{opacity:.8;transform:translateY(-2px)}
+/* Footer */
+footer{border-top:1px solid rgba(255,255,255,.07);padding:32px 0}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.footer-bottom p{font-size:.8rem;color:rgba(255,255,255,.25)}
+.footer-bottom span{color:rgba(255,255,255,0.5)}
+@media(max-width:640px){.nav-links{display:none}.not-found-code{letter-spacing:-4px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important;animation-iteration-count:1 !important}}
+
+  100% { background-position: 300% center; }
+}
+
+/* ── Twemoji sizing overrides ── */
+.service-icon img.emoji { width:28px!important;height:28px!important;vertical-align:middle!important }
+.contact-row-icon img.emoji { width:20px!important;height:20px!important;vertical-align:middle!important }
+.mission-icon img.emoji,.value-icon img.emoji { width:1.8em!important;height:1.8em!important;vertical-align:middle!important }
+</style>
+</head>
+<body>
+
+<div class="bg" aria-hidden="true">
+  <div class="blob blob-1"></div><div class="blob blob-2"></div>
+</div>
+
+<div class="page">
+  <nav>
+    <div class="container nav-inner">
+      <a href="/" class="logo"><img src="LOGO-KODER-MAIN.png" alt="Koder"></a>
+      <ul class="nav-links">
+        <li><a href="/">Inicio</a></li>
+        <li><a href="servicios">Servicios</a></li>
+        <li><a href="productos">Productos</a></li>
+        <li><a href="nosotros">Nosotros</a></li>
+        <li><a href="casos">Casos</a></li>
+        <li><a href="contacto">Contacto</a></li>
+      </ul>
+      <a href="contacto" class="nav-cta">Hablar con un experto</a>
+    </div>
+  </nav>
+
+  <div class="not-found">
+    <div class="not-found-inner">
+      <div class="not-found-code">404</div>
+      <h2>Esta página se fue a explorar el stack</h2>
+      <p>La página que buscas no existe o fue movida. Pero no te preocupes — tu próximo proyecto sí existe, y estamos listos para construirlo.</p>
+      <div class="not-found-actions">
+        <a href="/" class="btn-primary">← Volver al inicio</a>
+        <a href="contacto" class="btn-secondary">Hablar con un experto</a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <div class="footer-bottom">
+        <p>© 2025 Koder. Todos los derechos reservados. · <a href="privacidad" style="color:inherit;text-decoration:none;opacity:.6">Privacidad</a> · <a href="terminos" style="color:inherit;text-decoration:none;opacity:.6">Términos</a></p>
+        <p>Una empresa de <span>Hax Holding Group</span></p>
+      </div>
+    </div>
+  </footer>
+</div>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/twemoji/14.0.2/twemoji.min.js" crossorigin="anonymous"></script>
+<script>
+  function initEmoji(root) {
+    twemoji.parse(root || document.body, {
+      callback: function(icon) {
+        return 'https://cdn.jsdelivr.net/npm/emoji-datasource-apple@15.1.0/img/apple/64/' + icon + '.png';
+      },
+      attributes: function() {
+        return {
+          style: 'height:1.1em;width:1.1em;vertical-align:-0.15em;display:inline-block',
+          onerror: "this.onerror=null;this.src=this.src.replace(/\.png$/,'-fe0f.png')"
+        };
+      }
+    });
+  }
+  initEmoji();
+</script>
+</body>
+</html>
